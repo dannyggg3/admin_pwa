@@ -4,13 +4,19 @@ import { LoginComponent } from './pages/login/login.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
 const routes: Routes = [
+  {
+    path: 'inicio',
+    component: DashboardComponent,
+    children: [],
+  },
+
   { path: 'login', component: LoginComponent },
-  { path: 'inicio', component: DashboardComponent },
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
   // Otras rutas aquí
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
