@@ -2,14 +2,19 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AppConfig } from '../config/config';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
   private apiUrl = `${AppConfig.apiUrl}`; // Reemplaza esto con la URL de tu API
+  token :string = '';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private authService: AuthService) {
+
+    this.token = this.authService.getAuthToken() || '';
+  }
 
   login(user: any): Observable<any> {
     const url = `${this.apiUrl}login`;
