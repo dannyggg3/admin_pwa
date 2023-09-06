@@ -1,0 +1,45 @@
+
+    <!-- login page start-->
+    <section>         </section>
+    <div class="container-fluid p-0">
+      <div class="row">
+        <div class="col-12">
+          <div class="login-card">
+            <form class="theme-form login-form">
+              <h4>Inicio</h4>
+              <h6>Bienvenido, ingresa a tu cuenta.</h6>
+              <div class="form-group">
+                <label>Email</label>
+                <div class="input-group"><span class="input-group-text"><i class="icon-email"></i></span>
+                  <input [(ngModel)]="datos.email" [ngModelOptions]="{standalone: true}" class="form-control" type="email" required="" placeholder="admin@gmail.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Clave</label>
+                <div class="input-group"><span class="input-group-text"><i class="icon-lock"></i></span>
+                  <input [(ngModel)]="datos.password" [ngModelOptions]="{standalone: true}" class="form-control" type="password" name="login[password]" required="" placeholder="*********">
+                  <div class="show-hide"><span class="show">                         </span></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="checkbox">
+                  <input id="checkbox1" type="checkbox">
+                  <label for="checkbox1">Mantener sesion</label>
+                </div><a class="link" href="forget-password.html">Olvidaste tu clave?</a>
+              </div>
+              <div class="form-group">
+                <button class="btn btn-primary btn-block" type="button" (click)="login()" >Ingresar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+
+
+
