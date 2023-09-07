@@ -15,6 +15,7 @@ export class HeaderComponent implements AfterViewInit {
     const scriptSources = [
       'assets/tema/assets/vendor/js/menu.js',
       'assets/tema/assets/js/main.js',
+      'assets/tema/assets/js/ui-toasts.js',
     ];
 
     scriptSources.forEach((source) => {
