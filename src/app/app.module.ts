@@ -20,6 +20,7 @@ import {
   ConfirmBoxConfigModule,
   ToastNotificationConfigModule,
 } from '@costlydeveloper/ngx-awesome-popup';
+import { CalcularStockPipe } from './pipes/calcular-stock.pipe';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import {
     BannersComponent,
     SlidersComponent,
     ProductosComponent,
+    CalcularStockPipe,
   ],
   imports: [
     BrowserModule,

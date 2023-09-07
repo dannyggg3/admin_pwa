@@ -1,4 +1,4 @@
-<h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Productos /</span> Categorías</h4>
+<h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Productos /</span> Productos</h4>
 
 
 
@@ -10,6 +10,7 @@
         <tr>
           <th>Nombre</th>
           <th>Categoria</th>
+          <th>Stock</th>
           <th>Imagen</th>
           <th>Estado</th>
           <th>Acciones</th>
@@ -22,6 +23,7 @@
         <tr *ngFor="let categoria of lista.data.productos">
           <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.nombre}}</strong></td>
           <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.categoria.nombre}}</strong></td>
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.variantes | calcularStock  }}</strong></td>
 
           <td>
             <img [src]="url+ categoria.imagen" alt="Avatar" class="rounded-circle" width="100px" />
