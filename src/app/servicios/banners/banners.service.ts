@@ -27,7 +27,7 @@ export class BannersService {
   create(user: FormData): Observable<any> {
     const headers = new HttpHeaders();
     headers.append('Accept', 'application/json');
-    if (this.token && this.token != '') {
+    if (this.token != '') {
       headers.append('Authorization', `Bearer ${this.token}`);
     }
 
@@ -39,7 +39,7 @@ export class BannersService {
     const url = `${this.apiUrl}/${id}`;
     const headers = new HttpHeaders();
     headers.append('Accept', 'application/json');
-    if (this.token && this.token != '') {
+    if (this.token != '') {
       headers.append('Authorization', `Bearer ${this.token}`);
     }
 

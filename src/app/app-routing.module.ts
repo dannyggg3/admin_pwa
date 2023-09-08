@@ -6,6 +6,7 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { BannersComponent } from './pages/banners/banners.component';
 import { SlidersComponent } from './pages/sliders/sliders.component';
 import { ProductosComponent } from './pages/productos/productos.component';
+import { ClientesComponent } from './pages/clientes/clientes.component';
 
 const routes: Routes = [
   {
@@ -19,6 +20,7 @@ const routes: Routes = [
   { path: 'banners', component: BannersComponent },
   { path: 'sliders', component: SlidersComponent },
   { path: 'productos', component: ProductosComponent },
+  { path: 'clientes', component: ClientesComponent },
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   // Otras rutas aquí
 ];

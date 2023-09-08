@@ -1,3 +1,4 @@
+import { AlertasService } from './../../servicios/alertas/alertas.service';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/servicios/auth.service';
@@ -19,7 +20,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
   constructor(
     private userService: UserService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private alertasService: AlertasService
   ) {}
 
   ngOnInit(): void {}
@@ -50,19 +52,33 @@ export class LoginComponent implements OnInit, AfterViewInit {
 
   login() {
     this.userService.login(this.datos).subscribe(
-      (data) => {
-        const { user, token } = data;
-        // Guardar el token y los datos del usuario en el servicio de autenticación
-        this.authService.setAuthToken(token);
-        this.authService.setUser(user);
+      (retorno) => {
 
-        // Redireccionar al home
+        const { correctProcess, data,authorisation,message } = retorno;
 
-        this.router.navigate(['/inicio']);
+        console.log(retorno, 'retorno');
+        console.log(authorisation.token, 'token');
+        console.log(data, 'data');
+
+
+          if(retorno){
+            if(correctProcess){
+
+              this.authService.setAuthToken(authorisation.token);
+              this.authService.setUser(data);
+              this.alertasService.alertSuccess('Bienvenido','');
+              this.router.navigate(['/inicio']);
+
+
+            }else{
+
+              this.alertasService.alertDanger('Error',message);
+
+            }
+          }
       },
       (error) => {
-        console.log(error, 'error');
-        console.log(error.error.message, 'error');
+        this.alertasService.alertDanger('Error',error.error.message);
       }
     );
   }

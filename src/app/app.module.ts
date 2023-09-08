@@ -21,6 +21,7 @@ import {
   ToastNotificationConfigModule,
 } from '@costlydeveloper/ngx-awesome-popup';
 import { CalcularStockPipe } from './pipes/calcular-stock.pipe';
+import { ClientesComponent } from './pages/clientes/clientes.component';
 
 @NgModule({
   declarations: [
@@ -34,6 +35,7 @@ import { CalcularStockPipe } from './pipes/calcular-stock.pipe';
     SlidersComponent,
     ProductosComponent,
     CalcularStockPipe,
+    ClientesComponent,
   ],
   imports: [
     BrowserModule,

@@ -22,7 +22,7 @@
           <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.nombre}}</strong></td>
 
           <td>
-            <img [src]="url+ categoria.imagen" alt="Avatar" class="rounded-circle" width="200px" />
+            <img [src]="url+ categoria.imagen" alt="Avatar" class="rounded-circle" width="50px"  />
           </td>
           <td *ngIf="categoria.estado && categoria.estado==='1'" ><span class="badge bg-label-primary me-1">{{categoria.estado && (categoria.estado==='1' || categoria.estado==='true')?'Activa':'Inactiva'}}</span></td>
           <td *ngIf="categoria.estado && categoria.estado==='0'" ><span class="badge bg-label-danger me-1">{{categoria.estado && (categoria.estado==='1' || categoria.estado==='true')?'Activa':'Inactiva'}}</span></td>

@@ -32,7 +32,7 @@ export class VariantesService {
   create(user: any): Observable<any> {
     const headers = new HttpHeaders();
     headers.append('Accept', 'application/json');
-    if (this.token && this.token != '') {
+    if (this.token != '') {
       headers.append('Authorization', `Bearer ${this.token}`);
     }
     const options = { headers };
@@ -43,7 +43,7 @@ export class VariantesService {
     const url = `${this.apiUrl}/${id}`;
     const headers = new HttpHeaders();
     headers.append('Accept', 'application/json');
-    if (this.token && this.token != '') {
+    if (this.token != '') {
       headers.append('Authorization', `Bearer ${this.token}`);
     }
 

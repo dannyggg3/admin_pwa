@@ -1,21 +1,21 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
 })
-export class HeaderComponent implements AfterViewInit {
-  ngAfterViewInit(): void {
-    // Código para ejecutar después de que la vista del componente esté lista
+export class HeaderComponent implements OnInit {
+  ngOnInit(): void {
     this.loadScripts();
   }
 
+
   private loadScripts(): void {
     const scriptSources = [
-      'assets/tema/assets/vendor/js/menu.js',
-      'assets/tema/assets/js/main.js',
+
       'assets/tema/assets/js/ui-toasts.js',
+      'assets/tema/assets/js/main.js',
     ];
 
     scriptSources.forEach((source) => {

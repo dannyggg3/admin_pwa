@@ -16,6 +16,10 @@ export class CategoriasService {
   }
 
   getCategorias(): Observable<any[]> {
+
+    console.log(this.token);
+
+
     return this.http.get<any[]>(this.apiUrl);
   }
 
@@ -27,7 +31,7 @@ export class CategoriasService {
   create(user: FormData): Observable<any> {
     const headers = new HttpHeaders();
     headers.append('Accept', 'application/json');
-    if (this.token && this.token != '') {
+    if (this.token != '') {
       headers.append('Authorization', `Bearer ${this.token}`);
     }
 
@@ -39,7 +43,7 @@ export class CategoriasService {
     const url = `${this.apiUrl}/${id}`;
     const headers = new HttpHeaders();
     headers.append('Accept', 'application/json');
-    if (this.token && this.token != '') {
+    if (this.token != '') {
       headers.append('Authorization', `Bearer ${this.token}`);
     }
 
