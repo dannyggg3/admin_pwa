@@ -8,34 +8,27 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ClientesService {
-  private apiUrl = `${AppConfig.apiUrl}categorias`; // Reemplaza esto con la URL de tu API
+  private apiUrl = `${AppConfig.apiUrl}clientes`; // Reemplaza esto con la URL de tu API
   token: string = '';
 
   constructor(private http: HttpClient, private authService: AuthService) {
     this.token = this.authService.getAuthToken() || '';
   }
 
+  // getClientes(): Observable<any[]> {
+
+  //   const headers = new HttpHeaders()
+  //   .set('Accept', 'application/json')
+  //   .set('Authorization', `Bearer ${this.token}`);
+
+  //   const options = { headers };
+
+  //   return this.http.get<any[]>(`${AppConfig.apiUrl}usuariosClientes`, options);
+  // }
+
+
+
   getClientes(): Observable<any[]> {
-
-
-    const headers = new HttpHeaders()
-    .set('Accept', 'application/json')
-    .set('Authorization', `Bearer ${this.token}`);
-
-
-
-
-    const options = { headers };
-
-    return this.http.get<any[]>(`${AppConfig.apiUrl}usuariosClientes`, options);
-  }
-
-
-
-  getCategorias(): Observable<any[]> {
-
-    console.log(this.token);
-
 
     return this.http.get<any[]>(this.apiUrl);
   }
@@ -45,7 +38,7 @@ export class ClientesService {
     return this.http.get<any>(url);
   }
 
-  create(user: FormData): Observable<any> {
+  create(user: any): Observable<any> {
     const headers = new HttpHeaders();
     headers.append('Accept', 'application/json');
     if (this.token != '') {
@@ -56,15 +49,14 @@ export class ClientesService {
     return this.http.post<any>(this.apiUrl, user, options);
   }
 
-  update(user: FormData, id: number): Observable<any> {
-    const url = `${this.apiUrl}/${id}`;
-    const headers = new HttpHeaders();
-    headers.append('Accept', 'application/json');
-    if (this.token != '') {
-      headers.append('Authorization', `Bearer ${this.token}`);
-    }
+  update(user: any, id: number): Observable<any> {
 
+    const url = `${this.apiUrl}/${id}`;
+     const headers = new HttpHeaders()
+    .set('Accept', 'application/json')
+    .set('Authorization', `Bearer ${this.token}`);
     const options = { headers };
+
     return this.http.post<any>(url, user, options);
   }
 

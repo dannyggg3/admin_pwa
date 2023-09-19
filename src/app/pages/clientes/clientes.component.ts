@@ -1,82 +1,108 @@
 import { ClientesService } from './../../servicios/clientes/clientes.service';
 import { Component, OnInit } from '@angular/core';
 import { AppConfig } from 'src/app/config/config';
-import { ListCategorias, RListCategorias } from 'src/app/interfaces/categorias';
-
+import { RListClientes, ListClientes } from 'src/app/interfaces/clientes';
+import { AlertasService } from 'src/app/servicios/alertas/alertas.service';
 
 declare var $: any;
 
 @Component({
   selector: 'app-clientes',
   templateUrl: './clientes.component.html',
-  styleUrls: ['./clientes.component.css']
+  styleUrls: ['./clientes.component.css'],
 })
 export class ClientesComponent {
-  nombre: string = '';
   estado: boolean = true;
-  imagenSeleccionada: File | null = null;
-  lista: RListCategorias | any;
+  lista: RListClientes | any;
   id: number = 0;
+  usuario_id: number = 0;
+  documento: string = '';
+  nombre: string = '';
+  direccion: string = '';
+  telefono: string = '';
+  tipo_documento_id: string = '1';
+
   url = AppConfig.Url;
 
-  constructor(private ClientesService: ClientesService) {}
+  email: string = '';
+  password: string = '';
 
-  onImagenSeleccionada(event: any) {
-    this.imagenSeleccionada = event.target.files[0] as File;
-  }
+  constructor(private ClientesService: ClientesService,private alertasService:AlertasService) {}
+
+
 
   ngOnInit(): void {
     this.load();
   }
 
   load() {
-    this.ClientesService
-      .getClientes()
-      .subscribe((data: RListCategorias | any) => {
+    this.ClientesService.getClientes().subscribe(
+      (data: RListClientes | any) => {
         if (data && data.correctProcess) {
           this.lista = data;
         }
-      });
+      }
+    );
   }
 
   crearCategoria() {
+
+
     if (this.id === 0) {
-      if (!this.nombre || !this.imagenSeleccionada) {
+      if (!this.nombre ) {
         // Validar que se ingresen los datos necesarios
         return;
       }
     }
 
-    const formData = new FormData();
-    formData.append('nombre', this.nombre);
-    formData.append('estado', this.estado ? '1' : '0');
-    formData.append(
-      'imagen',
-      this.imagenSeleccionada ? this.imagenSeleccionada : ''
-    );
+
+
+  const data = {
+    usuario_id:this.usuario_id,
+    documento:this.documento,
+    nombre:this.nombre,
+    direccion:this.direccion,
+    telefono:this.telefono,
+    estado:this.estado?'1':'0',
+    tipo_documento_id:this.tipo_documento_id,
+    email:this.email,
+    password:this.password
+  }
+
 
     if (this.id > 0) {
-      this.ClientesService.update(formData, this.id).subscribe((data) => {
-        console.log(data);
+
+
+      this.ClientesService.update(data, this.id).subscribe((data) => {
 
         if (data && data.correctProcess) {
-          this.nombre = '';
-          this.estado = false;
-          this.imagenSeleccionada = null;
+          this.alertasService.alertSuccess('Correcto', data.message);
+          this.limpiar();
           this.load();
           this.hideModal();
+        }else{
+          if(data && data.message){
+            this.alertasService.alertDanger('Error', data.message);
+          }
+
+
         }
-      });
-    } else {
-      this.ClientesService.create(formData).subscribe((data) => {
-        console.log(data);
+      }
+      )
 
+
+
+    } else {
+      this.ClientesService.create(data).subscribe((data) => {
         if (data && data.correctProcess) {
-          this.nombre = '';
-          this.estado = false;
-          this.imagenSeleccionada = null;
+          this.alertasService.alertSuccess('Correcto', data.message);
+          this.limpiar();
           this.load();
           this.hideModal();
+        }else{
+          if(data && data.message){
+            this.alertasService.alertDanger('Error', data.message);
+          }
         }
       });
     }
@@ -90,25 +116,54 @@ export class ClientesComponent {
     $('#basicModal').modal('hide');
   }
 
-  editar(cat: ListCategorias) {
+  editar(cat: ListClientes) {
     this.nombre = cat.nombre;
     this.estado = cat.estado ? true : false;
     this.id = cat.id;
+    this.telefono = cat.telefono;
+    this.documento = cat.documento;
+    this.direccion = cat.direccion;
+    this.tipo_documento_id = cat.tipo_documento_id.toString();
+    this.usuario_id = cat.usuario_id;
+    this.email=cat.usuario.email;
     this.openModal();
   }
 
   nuevo() {
     this.id = 0;
     this.nombre = '';
+    this.documento = '';
+    this.direccion = '';
+    this.telefono = '';
+    this.tipo_documento_id = '1';
     this.estado = true;
-    this.imagenSeleccionada = null;
+    this.email='';
+    this.password='';
     this.openModal();
   }
 
-  update(cat: ListCategorias) {
+  limpiar(){
+    this.id = 0;
+    this.nombre = '';
+    this.documento = '';
+    this.direccion = '';
+    this.telefono = '';
+    this.tipo_documento_id = '1';
+    this.estado = true;
+    this.email='';
+    this.password='';
+  }
+
+  update(cat: ListClientes) {
     this.nombre = cat.nombre;
     this.estado = !cat.estado.toString().includes('1') ? true : false;
     this.id = cat.id;
+    this.telefono = cat.telefono;
+    this.documento = cat.documento;
+    this.direccion = cat.direccion;
+    this.tipo_documento_id = cat.tipo_documento_id.toString();
+    this.usuario_id = cat.usuario_id;
+    this.email=cat.usuario.email;
     this.crearCategoria();
   }
 }
