@@ -22,6 +22,8 @@ import {
 } from '@costlydeveloper/ngx-awesome-popup';
 import { CalcularStockPipe } from './pipes/calcular-stock.pipe';
 import { ClientesComponent } from './pages/clientes/clientes.component';
+import { DireccionesComponent } from './pages/direcciones/direcciones.component';
+import { DatosfacturacionComponent } from './pages/datosfacturacion/datosfacturacion.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +38,8 @@ import { ClientesComponent } from './pages/clientes/clientes.component';
     ProductosComponent,
     CalcularStockPipe,
     ClientesComponent,
+    DireccionesComponent,
+    DatosfacturacionComponent,
   ],
   imports: [
     BrowserModule,

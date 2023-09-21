@@ -7,6 +7,8 @@ import { BannersComponent } from './pages/banners/banners.component';
 import { SlidersComponent } from './pages/sliders/sliders.component';
 import { ProductosComponent } from './pages/productos/productos.component';
 import { ClientesComponent } from './pages/clientes/clientes.component';
+import { DireccionesComponent } from './pages/direcciones/direcciones.component';
+import { DatosfacturacionComponent } from './pages/datosfacturacion/datosfacturacion.component';
 
 const routes: Routes = [
   {
@@ -21,6 +23,8 @@ const routes: Routes = [
   { path: 'sliders', component: SlidersComponent },
   { path: 'productos', component: ProductosComponent },
   { path: 'clientes', component: ClientesComponent },
+  { path: 'direcciones', component: DireccionesComponent },
+  { path: 'datos-facturacion', component: DatosfacturacionComponent },
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   // Otras rutas aquí
 ];
