@@ -3,13 +3,14 @@
 <!-- Basic Bootstrap Table -->
 <div class="card">
   <div class="table-responsive text-nowrap">
-    <table class="table" style="min-height: 200px;" *ngIf="lista && lista.data ">
+    <table class="table" style="min-height: 200px;" *ngIf="lista && lista ">
       <thead>
         <tr>
           <th>Documento</th>
-          <th>Nombre</th>
-          <th>Email</th>
-          <th>Telefono</th>
+          <th>Cliente</th>
+          <th>Provincia</th>
+          <th>Ciudad</th>
+          <th>Parroquia</th>
           <th>Estado</th>
           <th>Acciones</th>
         </tr>
@@ -18,28 +19,29 @@
         <!-- RECORRER VALIABLE LIST -->
 
 
-        <tr *ngFor="let categoria of lista.data">
-          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.documento}}</strong></td>
+        <tr *ngFor="let direccion of lista">
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{direccion.cliente.documento}}</strong></td>
 
-          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.nombre}}</strong></td>
-          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.usuario.email}}</strong></td>
-          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.telefono}}</strong></td>
-          <td *ngIf="categoria.estado && categoria.estado==='1'"><span
-              class="badge bg-label-primary me-1">{{categoria.estado && (categoria.estado==='1' ||
-              categoria.estado==='true')?'Activa':'Inactiva'}}</span></td>
-          <td *ngIf="categoria.estado && categoria.estado==='0'"><span
-              class="badge bg-label-danger me-1">{{categoria.estado && (categoria.estado==='1' ||
-              categoria.estado==='true')?'Activa':'Inactiva'}}</span></td>
-
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{direccion.cliente.nombre}}</strong></td>
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{direccion.provincia.provincia}}</strong></td>
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{direccion.ciudad.ciudad}}</strong></td>
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{direccion.parroquia.parroquia}}</strong></td>
+          <td *ngIf="direccion.estado && direccion.estado==='1'"><span
+              class="badge bg-label-primary me-1">{{direccion.estado && (direccion.estado==='1' ||
+              direccion.estado==='true')?'Activa':'Inactiva'}}</span></td>
+          <td *ngIf="direccion.estado && direccion.estado==='0'"><span
+              class="badge bg-label-danger me-1">{{direccion.estado && (
+              direccion.estado.toString()==='1')?'Activa':'Inactiva'}}</span></td>
           <td>
+
             <div class="dropdown">
               <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
                 <i class="bx bx-dots-vertical-rounded"></i>
               </button>
               <div class="dropdown-menu">
-                <a class="dropdown-item" (click)="editar(categoria)"><i class="bx bx-edit-alt me-1"></i> Edit</a>
-                <a class="dropdown-item" (click)="update(categoria)"><i class="bx bx-trash me-1"></i> {{categoria.estado
-                  && (categoria.estado==="0" || categoria.estado==="false")?'Activar':'Desactivar'}}</a>
+                <a class="dropdown-item" (click)="editar(direccion)"><i class="bx bx-edit-alt me-1"></i> Edit</a>
+                <a class="dropdown-item" (click)="update(direccion)"><i class="bx bx-trash me-1"></i> {{direccion.estado
+                  && (direccion.estado==="0" || direccion.estado==="false")?'Activar':'Desactivar'}}</a>
               </div>
             </div>
           </td>
@@ -52,7 +54,7 @@
 </div>
 <!--/ Basic Bootstrap Table -->
 
-<!-- MODAL PARA CREAR UNA CATEGORIA -->
+<!-- MODAL PARA CREAR UNA direccion -->
 
 
 <!--  -->
@@ -62,58 +64,72 @@
     <form (ngSubmit)="crearCategoria()">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel1">Clientes</h5>
+          <h5 class="modal-title" id="exampleModalLabel1">Direcciones</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <div class="row">
             <div class="col mb-3">
-              <label class="form-label">Tipo documento</label>
+              <label class="form-label">Cliente</label>
 
-              <select class="form-select" [(ngModel)]="tipo_documento_id" name="tipo">
-                <option value="1">Cedula</option>
-                <option value="2">Ruc</option>
+              <select class="form-select" [(ngModel)]="cliente_id" name="tipo" *ngIf="listaClientes">
+                <option *ngFor="let cliente of listaClientes" value="{{cliente.id}}"> {{cliente.documento}} - {{cliente.nombre}}</option>
+
               </select>
             </div>
+
+
             <div class="col mb-3">
-              <label class="form-label">Documento</label>
-              <input type="text" [(ngModel)]="documento" [ngModelOptions]="{standalone: true}" class="form-control"
+              <label class="form-label">Cedula</label>
+              <input type="text" [(ngModel)]="cedula" [ngModelOptions]="{standalone: true}" class="form-control"
                 placeholder="Ingrese el documento" required>
             </div>
 
           </div>
 
           <div class="row">
+            <div class="col-4 mb-3">
+              <label class="form-label">Provincia</label>
 
-            <div class="col-12 mb-3">
-              <label class="form-label">Direccion</label>
-              <input type="text" [(ngModel)]="direccion" [ngModelOptions]="{standalone: true}" class="form-control"
-                placeholder="Ingrese la direccion" required>
+              <select class="form-select" (change)="selectProvincia()"  [(ngModel)]="provincia_id" name="provincia" *ngIf="listaProvincias && listaProvincias.provincias">
+                <option *ngFor="let provincia of listaProvincias.provincias" value="{{provincia.id}}">{{provincia.provincia}}</option>
+              </select>
             </div>
 
-            <div class="col mb-3">
-              <label class="form-label">Nombre</label>
-              <input type="text" [(ngModel)]="nombre" [ngModelOptions]="{standalone: true}" class="form-control"
-                placeholder="Ingrese el nombre" required>
+            <div class="col-4 mb-3">
+              <label class="form-label">Ciudad</label>
+
+              <select class="form-select" (change)="selectCiudad()" [(ngModel)]="ciudad_id" name="ciudad" *ngIf="listaProvincias && listaProvincias.ciudades">
+                <option *ngFor="let ciudad of ciudadesFilter" value="{{ciudad.id}}">{{ciudad.ciudad}}</option>
+              </select>
             </div>
-            <div class="col mb-3">
-              <label class="form-label">Telefono</label>
-              <input type="text" [(ngModel)]="telefono" [ngModelOptions]="{standalone: true}" class="form-control"
-                placeholder="Ingrese el telefono" required>
-            </div>
+
+              <div class="col-4 mb-3">
+                <label class="form-label">Parroquia</label>
+
+                <select class="form-select" [(ngModel)]="parroquia_id" name="parroquia" *ngIf="listaProvincias && listaProvincias.parroquias">
+                  <option *ngFor="let parroquia of parroquiasFilter" value="{{parroquia.id}}">{{parroquia.parroquia}}</option>
+
+                </select>
+              </div>
+
+                <div class="col-12">
+                  <div>
+                    <label for="exampleFormControlTextarea1" class="form-label">Direccion</label>
+                    <textarea [(ngModel)]="direccion" [ngModelOptions]="{standalone: true}" class="form-control"
+                      id="exampleFormControlTextarea1" rows="3"></textarea>
+                  </div>
+                </div>
           </div>
 
           <div class="row">
-            <div class="col mb-3">
-              <label class="form-label">Email</label>
-              <input type="text" [(ngModel)]="email" [ngModelOptions]="{standalone: true}" class="form-control"
-                placeholder="Ingrese el correo" required>
+           <div class="col-12">
+            <div>
+              <label for="exampleFormControlTextarea1" class="form-label">Comentarios</label>
+              <textarea [(ngModel)]="comentario" [ngModelOptions]="{standalone: true}" class="form-control"
+                id="exampleFormControlTextarea1" rows="3"></textarea>
             </div>
-            <div class="col mb-3">
-              <label class="form-label">Clave</label>
-              <input type="password" [(ngModel)]="password" [ngModelOptions]="{standalone: true}" class="form-control"
-                placeholder="Ingrese la clave" required>
-            </div>
+           </div>
           </div>
 
 
@@ -131,7 +147,7 @@
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
             Close
           </button>
-          <button type="submit" class="btn btn-primary">Save changes</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
         </div>
       </div>
     </form>

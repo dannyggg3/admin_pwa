@@ -1,0 +1,130 @@
+
+<h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Empresa /</span> Datos de empresa</h4>
+
+<!-- Basic Bootstrap Table -->
+<div class="card">
+
+
+
+
+    <form (ngSubmit)="guardarCambios()">
+      <div class="modal-content">
+
+        <div class="modal-body">
+          <div class="row">
+
+
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Ruc</label>
+              <input type="text" [(ngModel)]="datosEmpresa.ruc" [ngModelOptions]="{standalone: true}" class="form-control"
+                placeholder="Ingrese el ruc" required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Razon social</label>
+              <input type="text" [(ngModel)]="datosEmpresa.razon_social" [ngModelOptions]="{standalone: true}" class="form-control"
+                placeholder="Ingrese la razon social" required>
+            </div>
+
+              <div class="col-md-4 mb-3">
+                <label class="form-label">AMBIENTE</label>
+
+                <select class="form-select" [(ngModel)]="datosEmpresa.ambiente" name="ambiente">
+                  <option value="1">Pruebas</option>
+                  <option value="2">Produccion</option>
+                </select>
+              </div>
+
+
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-12 mb-3">
+              <label class="form-label">DIRECCION</label>
+              <input type="text" [(ngModel)]="datosEmpresa.direccion" [ngModelOptions]="{standalone: true}" class="form-control"
+                placeholder="Ingrese la direccion" required>
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">Regimen</label>
+
+              <select class="form-select" [(ngModel)]="datosEmpresa.regimen" name="tipo">
+                <option value="General">General</option>
+                <option value="Rimpe">Rimpe</option>
+              </select>
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">ESTABLECIMIENTO</label>
+              <input type="text" [(ngModel)]="datosEmpresa.establecimiento" [ngModelOptions]="{standalone: true}" class="form-control"
+                placeholder="Ingrese el establecimiento" required>
+            </div>
+
+
+
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">PUNTO DE EMISION</label>
+              <input type="text" [(ngModel)]="datosEmpresa.punto_emision" [ngModelOptions]="{standalone: true}" class="form-control"
+                placeholder="Ingrese el telefono" required>
+            </div>
+
+
+              <div class="col-md-3 mb-3">
+                <label class="form-label">SECUENCIAL</label>
+                <input type="text" [(ngModel)]="datosEmpresa.secuencial" [ngModelOptions]="{standalone: true}" class="form-control"
+                  placeholder="Ingrese el secuencial" required>
+              </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Firma Electronica - <a target="_blank" href="{{ url+ datosEmpresa.archivop12}}">DESCARGAR</a>  </label>
+              <input type="file" (change)="onArchivoSeleccionado($event)" class="form-control" accept=".p12"
+                required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Usuario</label>
+              <input type="text" id="user_p12" name='user_p12' [(ngModel)]="datosEmpresa.usuario" [ngModelOptions]="{standalone: true}" class="form-control"
+                placeholder="Ingrese la razon social" required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Clave</label>
+              <input type="password" id="'clavep12" name='clavep12' [(ngModel)]="datosEmpresa.clave" [ngModelOptions]="{standalone: true}" class="form-control"
+                placeholder="Ingrese la razon social" required>
+            </div>
+
+          </div>
+
+
+
+          <div class="row ">
+            <div class="col-12 mb-0 mt-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" [(ngModel)]="datosEmpresa.obligado_contabilidad" [ngModelOptions]="{standalone: true}"
+                  id="defaultCheck2" checked="">
+                <label class="form-check-label" for="defaultCheck2"> Obligado a llevar contabilidad </label>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+        <div class="modal-footer">
+
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+
+
+
+
