@@ -9,4 +9,7 @@ export interface ListBanners {
   titulo: string;
   estado: string;
   imagen: string;
+  oferta: string;
+  descripcion: string;
+  link: string;
 }

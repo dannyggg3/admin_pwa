@@ -19,6 +19,10 @@ export class BannersComponent implements OnInit {
   id: number = 0;
   url = AppConfig.Url;
 
+  oferta: string = '';
+  descripcion: string = '';
+  link: string = '';
+
   constructor(private bannersService: BannersService) {}
 
   onImagenSeleccionada(event: any) {
@@ -49,6 +53,9 @@ export class BannersComponent implements OnInit {
 
     const formData = new FormData();
     formData.append('titulo', this.titulo);
+    formData.append('oferta', this.oferta);
+    formData.append('descripcion', this.descripcion);
+    formData.append('link', this.link);
     formData.append('estado', this.estado ? '1' : '0');
     formData.append(
       'imagen',
@@ -92,6 +99,9 @@ export class BannersComponent implements OnInit {
 
   editar(cat: ListBanners) {
     this.titulo = cat.titulo;
+    this.oferta = cat.oferta;
+    this.descripcion = cat.descripcion;
+    this.link = cat.link;
     this.estado = cat.estado ? true : false;
     this.id = cat.id;
     this.openModal();
@@ -102,11 +112,18 @@ export class BannersComponent implements OnInit {
     this.titulo = '';
     this.estado = true;
     this.imagenSeleccionada = null;
+    this.oferta = '';
+    this.descripcion = '';
+    this.link = '';
+
     this.openModal();
   }
 
   update(cat: ListBanners) {
     this.titulo = cat.titulo;
+    this.oferta = cat.oferta;
+    this.descripcion = cat.descripcion;
+    this.link = cat.link;
     this.estado = !cat.estado.toString().includes('1') ? true : false;
     this.id = cat.id;
     this.crearCategoria();

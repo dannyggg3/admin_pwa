@@ -17,6 +17,7 @@ export class CategoriasComponent implements OnInit {
   lista: RListCategorias | any;
   id: number = 0;
   url = AppConfig.Url;
+  padre: number = 0;
 
   constructor(private categoriasService: CategoriasService) {}
 
@@ -48,6 +49,7 @@ export class CategoriasComponent implements OnInit {
 
     const formData = new FormData();
     formData.append('nombre', this.nombre);
+    formData.append('padre', this.padre.toString());
     formData.append('estado', this.estado ? '1' : '0');
     formData.append(
       'imagen',
@@ -91,6 +93,7 @@ export class CategoriasComponent implements OnInit {
 
   editar(cat: ListCategorias) {
     this.nombre = cat.nombre;
+    this.padre = cat.padre ? cat.padre.id : 0;
     this.estado = cat.estado ? true : false;
     this.id = cat.id;
     this.openModal();
@@ -99,6 +102,7 @@ export class CategoriasComponent implements OnInit {
   nuevo() {
     this.id = 0;
     this.nombre = '';
+    this.padre = 0;
     this.estado = true;
     this.imagenSeleccionada = null;
     this.openModal();
@@ -106,6 +110,7 @@ export class CategoriasComponent implements OnInit {
 
   update(cat: ListCategorias) {
     this.nombre = cat.nombre;
+    this.padre = cat.padre ? cat.padre.id : 0;
     this.estado = !cat.estado.toString().includes('1') ? true : false;
     this.id = cat.id;
     this.crearCategoria();

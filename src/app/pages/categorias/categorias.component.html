@@ -10,6 +10,7 @@
         <tr>
           <th>Nombre</th>
           <th>Imagen</th>
+          <th>Padre</th>
           <th>Estado</th>
           <th>Acciones</th>
         </tr>
@@ -24,6 +25,9 @@
           <td>
             <img [src]="url+ categoria.imagen" alt="Avatar" class="rounded-circle" width="50px"  />
           </td>
+
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{categoria.padre?categoria.padre.nombre:'S/N'}}</strong></td>
+
           <td *ngIf="categoria.estado && categoria.estado==='1'" ><span class="badge bg-label-primary me-1">{{categoria.estado && (categoria.estado==='1' || categoria.estado==='true')?'Activa':'Inactiva'}}</span></td>
           <td *ngIf="categoria.estado && categoria.estado==='0'" ><span class="badge bg-label-danger me-1">{{categoria.estado && (categoria.estado==='1' || categoria.estado==='true')?'Activa':'Inactiva'}}</span></td>
 
@@ -53,7 +57,7 @@
 <!--  -->
 
   <div class="modal fade" id="basicModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog" role="document">
+  <div class="modal-dialog " role="document">
     <form (ngSubmit)="crearCategoria()">
     <div class="modal-content">
       <div class="modal-header">
@@ -69,12 +73,28 @@
               class="form-control" placeholder="Ingrese el nombre" required>
           </div>
         </div>
+
+        <div class="row">
+          <div class="col mb-3">
+            <label class="form-label">Categoria Padre</label>
+
+            <select class="form-select" [(ngModel)]="padre" name="padre">
+              <option value="0">Ninguna</option>
+              <option *ngFor="let categoria of lista.data" value="{{categoria.id}}"> {{categoria.nombre}}</option>
+            </select>
+          </div>
+
+        </div>
+
+
+
+
         <div class="row ">
 
           <div class="col-12 mb-0">
             <label for="dobBasic" class="form-label">Imagen</label>
             <input type="file" id="dobBasic" class="form-control" (change)="onImagenSeleccionada($event)"
-              accept="image/*" required>
+              accept="image/*, .svg" required >
           </div>
           <div class="col-12 mb-0 mt-3">
             <div class="form-check">
