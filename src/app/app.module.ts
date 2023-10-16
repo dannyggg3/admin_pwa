@@ -25,6 +25,7 @@ import { ClientesComponent } from './pages/clientes/clientes.component';
 import { DireccionesComponent } from './pages/direcciones/direcciones.component';
 import { DatosfacturacionComponent } from './pages/datosfacturacion/datosfacturacion.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
+import { VariantesComponent } from './pages/variantes/variantes.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { EmpresaComponent } from './pages/empresa/empresa.component';
     DireccionesComponent,
     DatosfacturacionComponent,
     EmpresaComponent,
+    VariantesComponent,
   ],
   imports: [
     BrowserModule,

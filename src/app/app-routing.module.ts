@@ -10,6 +10,7 @@ import { ClientesComponent } from './pages/clientes/clientes.component';
 import { DireccionesComponent } from './pages/direcciones/direcciones.component';
 import { DatosfacturacionComponent } from './pages/datosfacturacion/datosfacturacion.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
+import { VariantesComponent } from './pages/variantes/variantes.component';
 
 const routes: Routes = [
   {
@@ -27,6 +28,7 @@ const routes: Routes = [
   { path: 'direcciones', component: DireccionesComponent },
   { path: 'datos-facturacion', component: DatosfacturacionComponent },
   { path: 'empresa', component: EmpresaComponent },
+  { path: 'variantes', component: VariantesComponent },
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   // Otras rutas aquí
 ];
