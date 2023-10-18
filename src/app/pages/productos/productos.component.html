@@ -63,9 +63,9 @@
 <!--  -->
 
 <div class="modal fade" id="basicModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog" role="document">
+  <div class="modal-dialog modal-xl" role="document">
     <form (ngSubmit)="crearCategoria()">
-      <div class="modal-content">
+      <div class="modal-content ">
         <div class="modal-header">
           <h5 class="modal-title" id="exampleModalLabel1">Producto</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -75,19 +75,15 @@
           <div class="row">
 
 
-            <div class="col mb-3">
+            <div class="col-md-6 mb-3">
               <label for="nameBasic" class="form-label">Nombre</label>
 
               <input type="text" [(ngModel)]="nombre" [ngModelOptions]="{standalone: true}" class="form-control"
                 placeholder="" required>
 
             </div>
-          </div>
 
-          <div class="row">
-
-
-            <div class="col mb-3" *ngIf="lista && lista.data && lista.data.categorias">
+            <div class="col-md-6 mb-3" *ngIf="lista && lista.data && lista.data.categorias">
               <label for="nameBasic" class="form-label">Categoría</label>
               <select class="form-select" [(ngModel)]="categoria" [ngModelOptions]="{standalone: true}">
                 <option [value]="item.id" *ngFor="let item of lista.data.categorias">{{item.nombre}}</option>
@@ -97,14 +93,17 @@
           </div>
 
 
+
           <div class="row">
 
 
             <div class="col mb-3">
               <div>
                 <label for="exampleFormControlTextarea1" class="form-label">Descripción</label>
-                <textarea [(ngModel)]="descripcion" [ngModelOptions]="{standalone: true}" class="form-control"
-                  id="exampleFormControlTextarea1" rows="3"></textarea>
+
+                <quill-editor [(ngModel)]="descripcion" [ngModelOptions]="{standalone: true}" class="content-editor"></quill-editor>
+                <!-- <textarea [(ngModel)]="descripcion" [ngModelOptions]="{standalone: true}" class="form-control"
+                  id="exampleFormControlTextarea1" rows="3"></textarea> -->
               </div>
 
             </div>
@@ -128,8 +127,10 @@
             <div class="col mb-3">
               <div>
                 <label for="exampleFormControlTextarea1" class="form-label">Características</label>
-                <textarea [(ngModel)]="caracteristicas" [ngModelOptions]="{standalone: true}" class="form-control"
-                  id="exampleFormControlTextarea1" rows="3"></textarea>
+                <!-- <textarea [(ngModel)]="caracteristicas" [ngModelOptions]="{standalone: true}" class="form-control"
+                  id="exampleFormControlTextarea1" rows="3"></textarea> -->
+
+                  <quill-editor [(ngModel)]="caracteristicas" [ngModelOptions]="{standalone: true}" class="content-editor"  ></quill-editor>
               </div>
 
             </div>

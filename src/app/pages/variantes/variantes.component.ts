@@ -31,6 +31,7 @@ export class VariantesComponent {
   estadoVariente: boolean = true;
   idProductVariante: number = 0;
   imagenSeleccionada: File | null = null;
+  imagen: string = '';
 
   listaVariantes: RListVariantes | any;
 
@@ -208,5 +209,18 @@ export class VariantesComponent {
 
   selectProducto() {
     this.cargarVariantes(this.idProductVariante);
+  }
+
+  eliminarvariante(id: number) {
+    this.variantesService.delete(id).subscribe(async (data) => {
+      if (data && data.correctProcess) {
+        this.alertasService.alertSuccess('Correcto', data.message);
+        await this.cargarVariantes(this.idProductVariante);
+      } else {
+        data &&
+          data.message &&
+          this.alertasService.alertDanger('Error', data.message);
+      }
+    });
   }
 }

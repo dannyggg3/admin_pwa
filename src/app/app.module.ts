@@ -26,6 +26,7 @@ import { DireccionesComponent } from './pages/direcciones/direcciones.component'
 import { DatosfacturacionComponent } from './pages/datosfacturacion/datosfacturacion.component';
 import { EmpresaComponent } from './pages/empresa/empresa.component';
 import { VariantesComponent } from './pages/variantes/variantes.component';
+import { QuillModule } from 'ngx-quill';
 
 @NgModule({
   declarations: [
@@ -54,6 +55,7 @@ import { VariantesComponent } from './pages/variantes/variantes.component';
     DialogConfigModule.forRoot(), // Needed for instantiating dynamic components.
     ConfirmBoxConfigModule.forRoot(), // Needed for instantiating confirm boxes.
     ToastNotificationConfigModule.forRoot(), // Needed for instantiating toast notifications.
+    QuillModule.forRoot(),
   ],
   providers: [],
   bootstrap: [AppComponent],
