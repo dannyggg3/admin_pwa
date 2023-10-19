@@ -27,6 +27,7 @@ import { DatosfacturacionComponent } from './pages/datosfacturacion/datosfactura
 import { EmpresaComponent } from './pages/empresa/empresa.component';
 import { VariantesComponent } from './pages/variantes/variantes.component';
 import { QuillModule } from 'ngx-quill';
+import { NosotrosComponent } from './pages/nosotros/nosotros.component';
 
 @NgModule({
   declarations: [
@@ -45,6 +46,7 @@ import { QuillModule } from 'ngx-quill';
     DatosfacturacionComponent,
     EmpresaComponent,
     VariantesComponent,
+    NosotrosComponent,
   ],
   imports: [
     BrowserModule,

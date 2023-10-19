@@ -31,7 +31,7 @@
         <!-- Productos -->
         <li class="menu-item ">
           <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-layout"></i>
+            <i class="menu-icon tf-icons bx bx-list-ol"></i>
             <div data-i18n="Layouts">Productos</div>
           </a>
 
@@ -59,10 +59,10 @@
 
         <!-- CLIENTES -->
 
-        <!-- Ordenes -->
+
         <li class="menu-item ">
           <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-layout"></i>
+            <i class="menu-icon tf-icons bx bx-user"></i>
             <div data-i18n="Layouts">Clientes</div>
           </a>
 
@@ -88,7 +88,7 @@
         <!-- Ordenes -->
         <li class="menu-item ">
           <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-layout"></i>
+            <i class="menu-icon tf-icons bx bx-list-ul"></i>
             <div data-i18n="Layouts">Ordenes</div>
           </a>
 
@@ -118,90 +118,32 @@
 
         <li class="menu-item " routerLinkActive="active">
           <a routerLink="banners" class="menu-link">
-            <i class="menu-icon tf-icons bx bx-home-circle"></i>
+            <i class="menu-icon tf-icons bx bx-layout"></i>
             <div data-i18n="Analytics">Banners</div>
           </a>
         </li>
 
         <li class="menu-item " routerLinkActive="active">
-          <a routerLink="sliders" class="menu-link">
-            <i class="menu-icon tf-icons bx bx-home-circle"></i>
+          <a routerLink="/sliders" class="menu-link">
+            <i class="menu-icon tf-icons bx bx-slider"></i>
             <div data-i18n="Analytics">Deslizantes</div>
           </a>
         </li>
 
-
-
-        <li class="menu-item"  >
-          <a  class="menu-link menu-toggle">
+        <li class="menu-item " routerLinkActive="active">
+          <a routerLink="/nosotros" class="menu-link">
             <i class="menu-icon tf-icons bx bx-dock-top"></i>
-            <div data-i18n="Account Settings">Banners</div>
+            <div data-i18n="Analytics">Nosotros</div>
           </a>
-          <ul class="menu-sub">
-            <li class="menu-item">
-              <a href="pages-account-settings-account.html" class="menu-link">
-                <div data-i18n="Account">Account</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="pages-account-settings-notifications.html" class="menu-link">
-                <div data-i18n="Notifications">Notifications</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="pages-account-settings-connections.html" class="menu-link">
-                <div data-i18n="Connections">Connections</div>
-              </a>
-            </li>
-          </ul>
         </li>
-        <li class="menu-item">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-lock-open-alt"></i>
-            <div data-i18n="Authentications">Authentications</div>
-          </a>
-          <ul class="menu-sub">
-            <li class="menu-item">
-              <a href="auth-login-basic.html" class="menu-link" target="_blank">
-                <div data-i18n="Basic">Login</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="auth-register-basic.html" class="menu-link" target="_blank">
-                <div data-i18n="Basic">Register</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="auth-forgot-password-basic.html" class="menu-link" target="_blank">
-                <div data-i18n="Basic">Forgot Password</div>
-              </a>
-            </li>
-          </ul>
-        </li>
-        <li class="menu-item">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons bx bx-cube-alt"></i>
-            <div data-i18n="Misc">Misc</div>
-          </a>
-          <ul class="menu-sub">
-            <li class="menu-item">
-              <a href="pages-misc-error.html" class="menu-link">
-                <div data-i18n="Error">Error</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="pages-misc-under-maintenance.html" class="menu-link">
-                <div data-i18n="Under Maintenance">Under Maintenance</div>
-              </a>
-            </li>
-          </ul>
-        </li>
+
+
         <!-- Components -->
         <li class="menu-header small text-uppercase"><span class="menu-header-text">Empresa</span></li>
         <!-- Cards -->
         <li class="menu-item" routerLinkActive="active">
           <a routerLink="empresa" class="menu-link" >
-            <i class="menu-icon tf-icons bx bx-collection"></i>
+            <i class="menu-icon tf-icons bx bx-home"></i>
             <div data-i18n="Basic">Configuracion</div>
           </a>
         </li>
@@ -230,21 +172,16 @@
         <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
           <!-- Search -->
           <div class="navbar-nav align-items-center">
-            <div class="nav-item d-flex align-items-center">
+            <!-- <div class="nav-item d-flex align-items-center">
               <i class="bx bx-search fs-4 lh-0"></i>
               <input type="text" class="form-control border-0 shadow-none" placeholder="Search..."
                 aria-label="Search..." />
-            </div>
+            </div> -->
           </div>
           <!-- /Search -->
 
           <ul class="navbar-nav flex-row align-items-center ms-auto">
-            <!-- Place this tag where you want the button to render. -->
-            <li class="nav-item lh-1 me-3">
-              <a class="github-button" href="https://github.com/themeselection/sneat-html-admin-template-free"
-                data-icon="octicon-star" data-size="large" data-show-count="true"
-                aria-label="Star themeselection/sneat-html-admin-template-free on GitHub">Star</a>
-            </li>
+
 
             <!-- User -->
             <li class="nav-item navbar-dropdown dropdown-user dropdown">
@@ -328,23 +265,9 @@
         <footer class="content-footer footer bg-footer-theme">
           <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
             <div class="mb-2 mb-md-0">
-              ©
-              <script>
-                document.write(new Date().getFullYear());
-              </script>
-              , made with ❤️ by
-              <a href="https://themeselection.com" target="_blank" class="footer-link fw-bolder">ThemeSelection</a>
-            </div>
-            <div>
-              <a href="https://themeselection.com/license/" class="footer-link me-4" target="_blank">License</a>
-              <a href="https://themeselection.com/" target="_blank" class="footer-link me-4">More Themes</a>
 
-              <a href="https://themeselection.com/demo/sneat-bootstrap-html-admin-template/documentation/"
-                target="_blank" class="footer-link me-4">Documentation</a>
-
-              <a href="https://github.com/themeselection/sneat-html-admin-template-free/issues" target="_blank"
-                class="footer-link me-4">Support</a>
             </div>
+
           </div>
         </footer>
         <!-- / Footer -->
