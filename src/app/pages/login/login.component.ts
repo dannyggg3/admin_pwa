@@ -2,6 +2,7 @@ import { AlertasService } from './../../servicios/alertas/alertas.service';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/servicios/auth.service';
+import { LoadingSpinnerService } from 'src/app/servicios/loading-spinner.service';
 import { UserService } from 'src/app/servicios/user.service';
 
 @Component({
@@ -21,7 +22,8 @@ export class LoginComponent implements OnInit, AfterViewInit {
     private userService: UserService,
     private authService: AuthService,
     private router: Router,
-    private alertasService: AlertasService
+    private alertasService: AlertasService,
+    private spinnerService: LoadingSpinnerService
   ) {}
 
   ngOnInit(): void {}
@@ -51,34 +53,27 @@ export class LoginComponent implements OnInit, AfterViewInit {
   }
 
   login() {
+    this.spinnerService.show();
     this.userService.login(this.datos).subscribe(
       (retorno) => {
+        this.spinnerService.hide();
 
-        const { correctProcess, data,authorisation,message } = retorno;
+        const { correctProcess, data, authorisation, message } = retorno;
 
-        console.log(retorno, 'retorno');
-        console.log(authorisation.token, 'token');
-        console.log(data, 'data');
-
-
-          if(retorno){
-            if(correctProcess){
-
-              this.authService.setAuthToken(authorisation.token);
-              this.authService.setUser(data);
-              this.alertasService.alertSuccess('Bienvenido','');
-              this.router.navigate(['/inicio']);
-
-
-            }else{
-
-              this.alertasService.alertDanger('Error',message);
-
-            }
+        if (retorno) {
+          if (correctProcess) {
+            this.authService.setAuthToken(authorisation.token);
+            this.authService.setUser(data);
+            this.alertasService.alertSuccess('Bienvenido', '');
+            this.router.navigate(['/inicio']);
+          } else {
+            this.alertasService.alertDanger('Error', message);
           }
+        }
       },
       (error) => {
-        this.alertasService.alertDanger('Error',error.error.message);
+        this.alertasService.alertDanger('Error', error.error.message);
+        this.spinnerService.hide();
       }
     );
   }

@@ -28,6 +28,8 @@ import { EmpresaComponent } from './pages/empresa/empresa.component';
 import { VariantesComponent } from './pages/variantes/variantes.component';
 import { QuillModule } from 'ngx-quill';
 import { NosotrosComponent } from './pages/nosotros/nosotros.component';
+import { LoadingSpinnerComponent } from './componentes/loading-spinner/loading-spinner.component';
+import { OrdenesComponent } from './pages/ordenes/ordenes.component';
 
 @NgModule({
   declarations: [
@@ -47,6 +49,8 @@ import { NosotrosComponent } from './pages/nosotros/nosotros.component';
     EmpresaComponent,
     VariantesComponent,
     NosotrosComponent,
+    LoadingSpinnerComponent,
+    OrdenesComponent,
   ],
   imports: [
     BrowserModule,
