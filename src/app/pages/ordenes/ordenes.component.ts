@@ -65,7 +65,9 @@ export class OrdenesComponent {
       this.loading.hide();
       const dataR: any = data;
       if (dataR && dataR.correctProcess) {
-        this.pdf(dataR.data);
+        this.load();
+      } else {
+        this.alertasService.alertWarning('', dataR.message);
       }
     });
   }
