@@ -50,6 +50,11 @@ export class OrdenesService {
     return this.http.post<any>(url, user, options);
   }
 
+  reportes(): Observable<any> {
+    const url = `${this.apiUrl}/reportes/reporte`;
+    return this.http.get<any>(url);
+  }
+
   delete(id: number): Observable<any> {
     const url = `${this.apiUrl}/${id}`;
     return this.http.delete<any>(url);

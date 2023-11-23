@@ -30,6 +30,7 @@ import { QuillModule } from 'ngx-quill';
 import { NosotrosComponent } from './pages/nosotros/nosotros.component';
 import { LoadingSpinnerComponent } from './componentes/loading-spinner/loading-spinner.component';
 import { OrdenesComponent } from './pages/ordenes/ordenes.component';
+import { NgApexchartsModule } from 'ng-apexcharts';
 
 @NgModule({
   declarations: [
@@ -62,6 +63,7 @@ import { OrdenesComponent } from './pages/ordenes/ordenes.component';
     ConfirmBoxConfigModule.forRoot(), // Needed for instantiating confirm boxes.
     ToastNotificationConfigModule.forRoot(), // Needed for instantiating toast notifications.
     QuillModule.forRoot(),
+    NgApexchartsModule,
   ],
   providers: [],
   bootstrap: [AppComponent],

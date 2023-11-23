@@ -1,12 +1,93 @@
 <!-- Layout Demo -->
-<div class="layout-demo-wrapper">
-  <div class="layout-demo-placeholder">
-    <img src="assets/tema/assets/img/layouts/layout-container-light.png" class="img-fluid" alt="Layout container"
-      data-app-light-img="layouts/layout-container-light.png" data-app-dark-img="layouts/layout-container-dark.png" />
+
+<div class="row">
+
+  <div class="col-12">
+    <div class="card d-flex">
+      <div class="col-12 pt-2" style="justify-content: center; text-align: center;">
+        <h4>{{dia.toUpperCase()}}</h4>
+      </div>
+    </div>
   </div>
-  <div class="layout-demo-info">
-    <h4>Layout container</h4>
-    <p>Container layout sets a <code>max-width</code> at each responsive breakpoint.</p>
+
+  <div class="col-lg-4 col-md-12 col-6 mb-4 mt-2">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title d-flex align-items-start justify-content-between">
+          <span class="badge bg-label-success rounded-pill">Ventas</span>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <h3 class="card-title mb-2">${{ventasDia}}</h3>
+            <!-- <small class="text-success fw-semibold"><i class="bx bx-up-arrow-alt"></i> +72.80%</small> -->
+          </div>
+          <div class="col-6 d-flex justify-content-lg-end ">
+            <div class=" flex-shrink-0">
+              <img width="100px" height="100px" src="assets/imagenes/dolar.png" alt="chart success" class="rounded">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <div class="col-lg-4 col-md-12 col-6 mb-4 mt-2">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title d-flex align-items-start justify-content-between">
+          <span class="badge bg-label-warning rounded-pill">Ventas canceladas</span>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <h3 class="card-title mb-2">${{canceladasDia}}</h3>
+            <!-- <small class="text-success fw-semibold"><i class="bx bx-up-arrow-alt"></i> +72.80%</small> -->
+          </div>
+          <div class="col-6 d-flex justify-content-lg-end ">
+            <div class=" flex-shrink-0">
+              <img width="100px" height="100px" src="assets/imagenes/canceladas.png" alt="chart success" class="rounded">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4 col-md-12 col-6 mb-4 mt-2">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-title d-flex align-items-start justify-content-between">
+          <span class="badge bg-label-info rounded-pill">Pedidos totales</span>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <h3 class="card-title mb-2">${{pedidosDia}}</h3>
+            <!-- <small class="text-success fw-semibold"><i class="bx bx-up-arrow-alt"></i> +72.80%</small> -->
+          </div>
+          <div class="col-6 d-flex justify-content-lg-end ">
+            <div class=" flex-shrink-0">
+              <img width="100px" height="100px" src="assets/imagenes/pedidos.png" alt="chart success" class="rounded">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="col-md-12">
+      <div class="card" id="chart">
+        <apx-chart
+          [series]="chartOptions.series"
+          [chart]="chartOptions.chart"
+          [dataLabels]="chartOptions.dataLabels"
+          [plotOptions]="chartOptions.plotOptions"
+          [yaxis]="chartOptions.yaxis"
+          [xaxis]="chartOptions.xaxis"
+          [fill]="chartOptions.fill"
+          [title]="chartOptions.title">
+        </apx-chart>
+      </div>
+  </div>
+
 </div>
+
 <!--/ Layout Demo -->
