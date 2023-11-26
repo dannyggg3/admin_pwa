@@ -6,17 +6,18 @@ import { AfterViewInit, Component, OnInit } from '@angular/core';
   styleUrls: ['./header.component.css'],
 })
 export class HeaderComponent implements OnInit {
-  ngOnInit(): void {
-    this.loadScripts();
+  ngOnInit(): void {}
+
+  //ejecutar desdepues de cargar la vista
+  ngAfterViewInit(): void {
+    //despues de 5 segundos de cargar la vista
+    setTimeout(() => {
+      this.loadScripts();
+    }, 2000);
   }
 
-
   private loadScripts(): void {
-    const scriptSources = [
-
-      'assets/tema/assets/js/ui-toasts.js',
-      'assets/tema/assets/js/main.js',
-    ];
+    const scriptSources = ['assets/tema/assets/js/main.js'];
 
     scriptSources.forEach((source) => {
       const script = document.createElement('script');

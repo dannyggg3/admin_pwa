@@ -3,14 +3,18 @@
 <!-- Basic Bootstrap Table -->
 <div class="card">
   <div class="table-responsive text-nowrap">
+    <input type="text" (input)="filtrarDatos($event)" placeholder="Filtrar...">
     <table class="table" style="min-height: 200px;" >
       <thead>
         <tr>
+          <th>Orden</th>
+          <th>Fecha</th>
           <th>Cliente</th>
           <th>Nombre</th>
           <th>Estado</th>
           <th>Total</th>
-          <th>factura</th>
+          <th>Estafo F.</th>
+          <th>Factura</th>
           <th>Acciones</th>
         </tr>
       </thead>
@@ -18,7 +22,10 @@
         <!-- RECORRER VALIABLE LIST -->
 
 
-        <tr *ngFor="let orden of ordenes">
+        <tr *ngFor="let orden of datosFiltrados">
+
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{orden.id}}</strong>
+          <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{orden.fecha}}</strong>
 
           <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{orden.cliente.documento}}</strong>
 
@@ -29,30 +36,43 @@
           <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>{{orden.total}}</strong>
           </td>
 
+            <td *ngIf="orden.factura">  {{orden.factura.estado}}  </td>
+            <td *ngIf="!orden.factura">------</td>
+
 
           <td *ngIf="orden.factura"> <button (click)="pdf(orden.factura)"  class="btn btn-dark"> <i class="bx bxl-file mb-2"></i> PDF</button> </td>
           <td *ngIf="!orden.factura">------</td>
-
-
-
           <td>
 
             <div class="dropdown">
               <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
                 <i class="bx bx-dots-vertical-rounded"></i>
               </button>
-              <div class="dropdown-menu">
-                <a class="dropdown-item"><i class="bx bx-edit-alt me-1"></i> Cambiar estado</a>
-                <a class="dropdown-item" (click)="generaFactura(orden)"><i class="bx bx-edit-alt me-1"></i> Genera factura</a>
 
+              <div class="dropdown-menu" *ngIf="orden.estado_orden_id===1">
+                <a style="cursor: pointer;" class="dropdown-item"><i class="bx bx-edit-alt me-1"></i> Pedido Enviado</a>
+                <a style="cursor: pointer;" class="dropdown-item"><i class="bx bx-edit-alt me-1"></i> Cancelar pedido</a>
+                <a style="cursor: pointer;" class="dropdown-item" (click)="generaFactura(orden)"><i class="bx bx-edit-alt me-1"></i> Genera factura</a>
               </div>
+
+
+
+              <div class="dropdown-menu" *ngIf="orden.estado_orden_id===4">
+                <a style="cursor: pointer;" class="dropdown-item"><i class="bx bx-edit-alt me-1"></i> Cancelar pedido</a>
+                <a style="cursor: pointer;" class="dropdown-item" (click)="generaFactura(orden)"><i class="bx bx-edit-alt me-1"></i>
+                  Genera factura</a>
+              </div>
+
             </div>
           </td>
         </tr>
       </tbody>
     </table>
+    <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 1">Anterior</button>
+    <button (click)="cambiarPagina(paginaActual + 1)"
+      [disabled]="paginaActual * datosPorPagina >= datosFiltrados.length">Siguiente</button>
   </div>
-
-
 </div>
 <!--/ Basic Bootstrap Table -->
+
+

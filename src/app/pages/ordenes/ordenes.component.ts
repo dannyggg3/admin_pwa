@@ -14,6 +14,11 @@ import { OrdenesService } from 'src/app/servicios/ordenes/ordenes.service';
 export class OrdenesComponent {
   ordenes: Orden[] = [];
 
+  datosOriginales: any[] = []; // Tus datos originales
+  datosFiltrados: any[] = [];
+  datosPorPagina = 10;
+  paginaActual = 1;
+
   constructor(
     private orden: OrdenesService,
     private alertasService: AlertasService,
@@ -32,6 +37,8 @@ export class OrdenesComponent {
       const dataR: IRLordenes = data;
       if (dataR && dataR.correctProcess) {
         this.ordenes = dataR.data;
+        this.datosOriginales = dataR.data;
+        this.datosFiltrados = dataR.data;
       }
     });
   }
@@ -70,5 +77,28 @@ export class OrdenesComponent {
         this.alertasService.alertWarning('', dataR.message);
       }
     });
+  }
+
+  filtrarDatos(filtro: any): void {
+    const text = filtro.target.value;
+
+    //filtra por todos los campos
+    const datosFiltrados = this.datosOriginales.filter((orden) =>
+      JSON.stringify(orden).toLowerCase().includes(text.toLowerCase())
+    );
+
+    this.datosFiltrados = datosFiltrados;
+
+    console.log(this.datosFiltrados);
+  }
+
+  obtenerDatosPaginados(): any[] {
+    const inicio = (this.paginaActual - 1) * this.datosPorPagina;
+    const fin = inicio + this.datosPorPagina;
+    return this.datosFiltrados.slice(inicio, fin);
+  }
+
+  cambiarPagina(nuevaPagina: number): void {
+    this.paginaActual = nuevaPagina;
   }
 }
