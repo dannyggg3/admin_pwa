@@ -59,4 +59,9 @@ export class OrdenesService {
     const url = `${this.apiUrl}/${id}`;
     return this.http.delete<any>(url);
   }
+
+  cambiarEstado(id: number, estado: any): Observable<any[]> {
+    const url = `${this.apiUrl}/cambiarEstado/${id}`;
+    return this.http.post<any>(url, estado);
+  }
 }

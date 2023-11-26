@@ -50,15 +50,14 @@
               </button>
 
               <div class="dropdown-menu" *ngIf="orden.estado_orden_id===1">
-                <a style="cursor: pointer;" class="dropdown-item"><i class="bx bx-edit-alt me-1"></i> Pedido Enviado</a>
-                <a style="cursor: pointer;" class="dropdown-item"><i class="bx bx-edit-alt me-1"></i> Cancelar pedido</a>
+                <a style="cursor: pointer;" class="dropdown-item" (click)="pedidoEnviado(orden.id)"><i class="bx bx-edit-alt me-1"></i> Pedido Enviado</a>
+                <a style="cursor: pointer;" class="dropdown-item" (click)="cancelarOrden(orden.id)" ><i class="bx bx-edit-alt me-1"></i> Cancelar orden</a>
                 <a style="cursor: pointer;" class="dropdown-item" (click)="generaFactura(orden)"><i class="bx bx-edit-alt me-1"></i> Genera factura</a>
               </div>
 
 
-
               <div class="dropdown-menu" *ngIf="orden.estado_orden_id===4">
-                <a style="cursor: pointer;" class="dropdown-item"><i class="bx bx-edit-alt me-1"></i> Cancelar pedido</a>
+                <a style="cursor: pointer;" class="dropdown-item" (click)="cancelarOrden(orden.id)"><i class="bx bx-edit-alt me-1"></i> Cancelar orden</a>
                 <a style="cursor: pointer;" class="dropdown-item" (click)="generaFactura(orden)"><i class="bx bx-edit-alt me-1"></i>
                   Genera factura</a>
               </div>

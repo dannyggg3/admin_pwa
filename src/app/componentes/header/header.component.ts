@@ -25,4 +25,9 @@ export class HeaderComponent implements OnInit {
       document.body.appendChild(script);
     });
   }
+
+  salir() {
+    localStorage.clear();
+    window.location.href = '/login';
+  }
 }

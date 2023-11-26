@@ -67,16 +67,25 @@ export class OrdenesComponent {
       }
     }
 
-    this.loading.show();
-    this.orden.generaFactura(orden.id).subscribe((data: any) => {
-      this.loading.hide();
-      const dataR: any = data;
-      if (dataR && dataR.correctProcess) {
-        this.load();
-      } else {
-        this.alertasService.alertWarning('', dataR.message);
-      }
-    });
+    this.alertasService
+      .showAlertConfirm(
+        '¿Está seguro de generar la factura?',
+        'El estado cambiará a Finalizada automáticamente'
+      )
+      .then((result) => {
+        if (result.isConfirmed) {
+          this.loading.show();
+          this.orden.generaFactura(orden.id).subscribe((data: any) => {
+            this.loading.hide();
+            const dataR: any = data;
+            if (dataR && dataR.correctProcess) {
+              this.load();
+            } else {
+              this.alertasService.alertWarning('', dataR.message);
+            }
+          });
+        }
+      });
   }
 
   filtrarDatos(filtro: any): void {
@@ -88,8 +97,6 @@ export class OrdenesComponent {
     );
 
     this.datosFiltrados = datosFiltrados;
-
-    console.log(this.datosFiltrados);
   }
 
   obtenerDatosPaginados(): any[] {
@@ -100,5 +107,55 @@ export class OrdenesComponent {
 
   cambiarPagina(nuevaPagina: number): void {
     this.paginaActual = nuevaPagina;
+  }
+
+  cancelarOrden(id: number) {
+    this.alertasService
+      .showAlertConfirm('¿Está seguro de cancelar la orden?', '')
+      .then((result) => {
+        if (result.isConfirmed) {
+          console.log('id', id);
+
+          this.loading.show();
+          this.orden
+            .cambiarEstado(id, { estado_orden_id: 6 })
+            .subscribe((data: any) => {
+              this.loading.hide();
+              if (data.correctProcess) {
+                this.alertasService.alertSuccess(
+                  'Orden cancelada',
+                  data.message
+                );
+                this.load();
+              } else {
+                this.alertasService.alertDanger('Error', data.message);
+              }
+            });
+        }
+      });
+  }
+
+  pedidoEnviado(id: number) {
+    this.alertasService
+      .showAlertConfirm('¿Está seguro de cambiar el estado?', '')
+      .then((result) => {
+        if (result.isConfirmed) {
+          this.loading.show();
+          this.orden
+            .cambiarEstado(id, { estado_orden_id: 4 })
+            .subscribe((data: any) => {
+              this.loading.hide();
+              if (data.correctProcess) {
+                this.alertasService.alertSuccess(
+                  'Pedido: En camino',
+                  data.message
+                );
+                this.load();
+              } else {
+                this.alertasService.alertDanger('Error', data.message);
+              }
+            });
+        }
+      });
   }
 }

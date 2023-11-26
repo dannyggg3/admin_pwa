@@ -13,6 +13,7 @@ import { CategoriasComponent } from './pages/categorias/categorias.component';
 import { BannersComponent } from './pages/banners/banners.component';
 import { SlidersComponent } from './pages/sliders/sliders.component';
 import { ProductosComponent } from './pages/productos/productos.component';
+import { SimpleNotificationsModule } from 'angular2-notifications';
 // Import from library
 import {
   NgxAwesomePopupModule,
@@ -31,6 +32,7 @@ import { NosotrosComponent } from './pages/nosotros/nosotros.component';
 import { LoadingSpinnerComponent } from './componentes/loading-spinner/loading-spinner.component';
 import { OrdenesComponent } from './pages/ordenes/ordenes.component';
 import { NgApexchartsModule } from 'ng-apexcharts';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @NgModule({
   declarations: [
@@ -58,12 +60,14 @@ import { NgApexchartsModule } from 'ng-apexcharts';
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
+    SimpleNotificationsModule.forRoot(),
     NgxAwesomePopupModule.forRoot(), // Essential, mandatory main module.
     DialogConfigModule.forRoot(), // Needed for instantiating dynamic components.
     ConfirmBoxConfigModule.forRoot(), // Needed for instantiating confirm boxes.
     ToastNotificationConfigModule.forRoot(), // Needed for instantiating toast notifications.
     QuillModule.forRoot(),
     NgApexchartsModule,
+    SweetAlert2Module.forRoot(),
   ],
   providers: [],
   bootstrap: [AppComponent],
